@@ -1,0 +1,46 @@
+name: iOS build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Sources/**"
+      - "project.yml"
+      - ".github/workflows/ios-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+
+      - name: Gerar projeto Xcode
+        run: xcodegen generate
+
+      - name: Compilar para simulador
+        run: |
+          xcodebuild \
+            -project Figurinhas.xcodeproj \
+            -scheme Figurinhas \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Empacotar aplicativo compilado
+        run: |
+          cd build/DerivedData/Build/Products/Debug-iphonesimulator
+          zip -r "$GITHUB_WORKSPACE/Figurinhas-Simulador.zip" Figurinhas.app
+
+      - name: Publicar artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: Figurinhas-iOS-Simulador
+          path: Figurinhas-Simulador.zip
+          retention-days: 14

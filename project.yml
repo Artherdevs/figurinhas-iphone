@@ -1,0 +1,21 @@
+name: Figurinhas
+options:
+  bundleIdPrefix: br.com.artherdevs
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  Figurinhas:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: br.com.artherdevs.figurinhas
+        PRODUCT_NAME: Figurinhas
+        INFOPLIST_KEY_CFBundleDisplayName: Figurinhas
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: Escolha fotos para criar suas figurinhas.
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO

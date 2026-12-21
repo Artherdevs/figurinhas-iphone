@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101411"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css"><title>Figurinhas</title>
+</head>
+<body>
+<header><div class="mark">✳</div><div><strong>Figurinhas</strong><small>Seu estúdio no iPhone</small></div><span class="local">● LOCAL</span></header>
+<main>
+<section class="intro"><p class="eyebrow">CRIADOR DE FIGURINHAS</p><h1>Transforme fotos<br>em figurinhas.</h1><p>Escolha uma imagem, ajuste o enquadramento e compartilhe.</p></section>
+<section class="editor">
+<label class="pick" for="file"><span>＋</span><b>Escolher imagem</b><small>PNG, JPG ou WEBP</small></label><input id="file" type="file" accept="image/*" hidden>
+<div class="preview-wrap"><canvas id="canvas" width="512" height="512" aria-label="Prévia da figurinha"></canvas><div id="empty">Sua figurinha<br>aparecerá aqui</div></div>
+<div class="controls"><label for="zoom">Zoom <output id="zoomValue">100%</output></label><input id="zoom" type="range" min="100" max="250" value="100"><label class="toggle"><input id="round" type="checkbox" checked> Cantos arredondados</label></div>
+<div class="actions"><button id="share" disabled>Compartilhar</button><button id="save" class="secondary" disabled>Salvar WEBP</button></div>
+<p class="hint" id="status">As imagens são processadas no próprio iPhone.</p>
+</section>
+</main><footer>Feito para funcionar no seu iPhone.</footer>
+<script src="app.js"></script>
+</body></html>
